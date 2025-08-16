@@ -1,0 +1,188 @@
+<!-- Student info for Term Project -->
+<!-- Morsal Mozneb | Student #: A01187092 | Mobile Web MDIA 1472 + Web Scripting 1 MDIA 2294 Term Project -->
+<!-- -------------------------------------------------- -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Morsal Mozneb Portfolio</title>
+
+  <!-- Font Awesome icons for social media -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- jQuery library for interactive features -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Plugin 1: Particles.js for animated background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+  <!-- Plugin 2: CountUp.js for number animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.3.2/countUp.umd.js"></script>
+
+  <!-- Plugin 3: AOS for scroll animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- CSS Files links -->
+  <link rel="stylesheet" href="CSS/reset.css">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+  <!-- Animated particles background -->
+  <div id="particles-js"></div>
+
+  <!-- Main navigation header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__wrapper">
+        
+        <!-- Website logo -->
+        <div class="site-header__logo">
+          <h1>Portfolio</h1>
+        </div>
+
+        <!-- Mobile hamburger menu button -->
+        <div class="site-header__menu-icon">
+          <a href="#" class="js-menu-toggle" aria-label="Toggle menu" aria-controls="primary-menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </a>
+        </div>
+
+        <!-- Navigation menu -->
+        <nav class="site-header__menu js-menu" id="primary-menu" data-open="0" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#hero" aria-current="page">HOME</a></li>
+            <li><a href="portfolio.html">PORTFOLIO</a></li>
+            <li><a href="contact.html">CONTACT ME</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section with main content -->
+  <section id="hero" class="hero-section">
+    <div class="container">
+      <div class="hero-wrapper">
+        
+        <!-- Character image -->
+        <div class="hero-character-back">
+          <img src="images/girl-face.png" alt="Character" class="character-image-back" loading="lazy" data-aos="fade-left">
+        </div>
+
+        <!-- Main content card -->
+        <div class="hero-sign">
+          <div class="hero-text-container">
+            <div class="hero-content">
+              <p class="hero-welcome" data-aos="fade-up">WELCOME TO MY</p>
+              <h1 class="hero-title" data-aos="fade-up">PORTFOLIO</h1>
+              <p class="hero-description" data-aos="fade-up" data-aos-delay="100">
+                I DESIGN, I CODE, I CAFFEINATE! <br>
+                I turn wild ideas into beautiful, functional experiences.
+              </p>
+
+              <!-- Action buttons -->
+              <div class="hero-buttons" data-aos="fade-up" data-aos-delay="150">
+                <a href="portfolio.html" class="btn">View Portfolio</a>
+                <a href="contact.html" class="btn">Contact Me</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating decorative shapes -->
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </section>
+
+  <!-- About me section -->
+  <section class="about-section">
+    <div class="container">
+      <h2 data-aos="fade-up">About Me</h2>
+      <p data-aos="fade-up" data-aos-delay="100">
+        I have a background in IT and experience in retail, and I'm currently pursuing a diploma in New Media Design & Web Development.
+        My expertise spans both creative and technical fields, from crafting visually engaging designs to building responsive, user-friendly websites. I'm passionate about combining aesthetics and functionality to create meaningful digital experiences.
+      </p>
+
+      <!-- Skills grid -->
+      <div class="skills-grid">
+        <div class="skill-item" data-aos="fade-up">
+          <h3>🎨 Design</h3>
+          <p>Adobe Photoshop, Adobe InDesign, Adobe Illustrator, Adobe Premiere Pro, Figma</p>
+        </div>
+        <div class="skill-item" data-aos="fade-up" data-aos-delay="100">
+          <h3>💻 Development</h3>
+          <p>HTML, CSS, JavaScript</p>
+        </div>
+        <div class="skill-item" data-aos="fade-up" data-aos-delay="200">
+          <h3>🎮 Interactive</h3>
+          <p>Animations, Games, UX</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to action section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 data-aos="zoom-in">Ready to Work Together?</h2>
+      <p data-aos="zoom-in" data-aos-delay="100">
+        Let's create something amazing! Whether you need a website, branding, or digital design, I'm here to help bring your vision to life.
+      </p>
+      <div class="cta-buttons" data-aos="zoom-in" data-aos-delay="150">
+        <a href="portfolio.html" class="btn primary">
+          View My Work <span class="counter" id="projCount" data-target="12" aria-hidden="true" style="margin-left:8px;opacity:.8;"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with links and social media -->
+  <footer>
+    <div class="footer-container">
+      
+      <!-- Left side info -->
+      <div class="footer-left">
+        <h3>Morsal Portfolio</h3>
+        <p>Creating responsive, accessible,<br/>and visually stunning websites.</p>
+      </div>
+      
+      <!-- Middle navigation -->
+      <div class="footer-middle">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </div>
+      
+      <!-- Right side social icons -->
+      <div class="footer-right">
+        <a href="mailto:morsalehmozneb@gmail.com" target="_blank" aria-label="Email"><i class="fa fa-envelope"></i></a>
+        <a href="https://www.instagram.com/morsalehmozneb/" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/morsal-mozneb-772584159" target="_blank" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+      </div>
+    </div>
+    
+    <!-- Copyright notice -->
+    <div class="footer-bottom">
+      <p>© 2025 Morsal Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- My JavaScript file -->
+  <script src="JS/home.js"></script>
+</body>
+</html>

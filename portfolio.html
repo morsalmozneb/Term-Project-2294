@@ -1,0 +1,237 @@
+<!-- Student info for Term Project -->
+<!-- Morsal Mozneb | Student #: A01187092 | Mobile Web MDIA 1472 + Web Scripting 1 MDIA 2294 Term Project -->
+<!-- -------------------------------------------------- -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Morsal Mozneb Portfolio</title>
+
+  <!-- Font Awesome icons for arrows and social media -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- jQuery library for interactive features -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  
+  <!-- Plugin 1: Slick Carousel for image slider -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+  
+  <!-- Plugin 2: Lightbox for image popups -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+  
+  <!-- Plugin 3: jQuery Validate (loaded but used on contact page) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+  <!-- CSS Files links -->
+  <link rel="stylesheet" href="CSS/reset.css">
+  <link rel="stylesheet" href="CSS/portfolio.css">
+</head>
+
+<body>
+
+  <!-- Main navigation header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__wrapper">
+        
+        <!-- Website logo -->
+        <div class="site-header__logo">
+          <h1>Portfolio</h1>
+        </div>
+
+        <!-- Mobile hamburger menu button -->
+        <div class="site-header__menu-icon">
+          <a href="#" class="js-menu-toggle" aria-label="Toggle menu" aria-controls="primary-menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </a>
+        </div>
+
+        <!-- Navigation menu -->
+        <nav class="site-header__menu js-menu" id="primary-menu" data-open="0" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#hero">HOME</a></li>
+            <li><a href="portfolio.html" aria-current="page">PORTFOLIO</a></li>
+            <li><a href="contact.html">CONTACT ME</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page title section -->
+  <section class="page-hero">
+    <div class="container">
+      <h2>My Work</h2>
+      <p class="sub">Selected projects, case studies, and experiments.</p>
+    </div>
+  </section>
+
+  <!-- Portfolio slider and gallery section -->
+  <section class="portfolio-slider-section">
+    <div class="container">
+
+      <!-- Slick slider showing work categories -->
+      <div class="portfolio-carousel">
+        
+        <!-- Illustration work card -->
+        <div class="carousel-cell">
+          <div class="work-card">
+            <figure class="work-thumb">
+              <img src="images/illustration-work.jpg" alt="illustration picture">
+              <figcaption>Illustration Work</figcaption>
+            </figure>
+            <h3>Digital Illustrations</h3>
+            <p>Creative artwork and character designs</p>
+          </div>
+        </div>
+
+        <!-- Web design work card -->
+        <div class="carousel-cell">
+          <div class="work-card">
+            <figure class="work-thumb">
+              <img src="images/web-design.png" alt="web design picture">
+              <figcaption>Web Design</figcaption>
+            </figure>
+            <h3>Website Projects</h3>
+            <p>Responsive web design and development</p>
+          </div>
+        </div>
+
+        <!-- Print design work card -->
+        <div class="carousel-cell">
+          <div class="work-card">
+            <figure class="work-thumb">
+              <img src="images/print-design.jpg" alt="print design picture">
+              <figcaption>Print Design</figcaption>
+            </figure>
+            <h3>InDesign Layouts</h3>
+            <p>Magazine layouts and print materials</p>
+          </div>
+        </div>
+
+        <!-- UI/UX design work card -->
+        <div class="carousel-cell">
+          <div class="work-card">
+            <figure class="work-thumb">
+              <img src="images/uiux-design.png" alt="UI/UX design interface preview">
+              <figcaption>UI/UX Design</figcaption>
+            </figure>
+            <h3>User Interface</h3>
+            <p>Mobile app and web interface design</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery grid with all portfolio items -->
+      <div class="gallery-grid">
+        
+        <!-- Illustrator Designs -->
+        <a href="images/illustration-1.jpg" data-lightbox="portfolio" data-title="Illustration Design 1" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/illustration-1.jpg'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/illustration-2.jpg" data-lightbox="portfolio" data-title="Illustration Design 2" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/illustration-2.jpg'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/illustration-3.jpg" data-lightbox="portfolio" data-title="Illustration Design 3" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/illustration-3.jpg'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/illustration-4.jpg" data-lightbox="portfolio" data-title="Illustration Design 4" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/illustration-4.jpg'); background-size: cover; background-position: center;"></div>
+        </a>
+
+        <!-- Web Design -->
+        <a href="images/core-1.png" data-lightbox="portfolio" data-title="CORE Fitness Website - Home Page" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/core-1.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/core-2.png" data-lightbox="portfolio" data-title="CORE Fitness Website - About Page" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/core-2.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/redvelvet-1.png" data-lightbox="portfolio" data-title="Red Velvet Restaurant - Home Page" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/redvelvet-1.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/redvelvet-2.png" data-lightbox="portfolio" data-title="Red Velvet Restaurant - Menu Page" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/redvelvet-2.png'); background-size: cover; background-position: center;"></div>
+        </a>
+
+        <!-- Print Design -->
+        <a href="images/poster.png" data-lightbox="portfolio" data-title="Event Poster - Bites, Brews & Beats" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/poster.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/event-overview.png" data-lightbox="portfolio" data-title="Event Overview Layout" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/event-overview.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/event-booklet-cover.png" data-lightbox="portfolio" data-title="Event Booklet Cover Design" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/event-booklet-cover.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/magazine.png" data-lightbox="portfolio" data-title="Leaders Taekwondo Magazine Cover" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/magazine.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/flyer.png" data-lightbox="portfolio" data-title="Taekwondo Gym Tri-fold Brochure" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/flyer.png'); background-size: cover; background-position: center;"></div>
+        </a>
+
+        <!-- UX/UI -->
+        <a href="images/bitkit-1.png" data-lightbox="portfolio" data-title="BitKit Food App - Home Screen" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/bitkit-1.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/bitkit-2.png" data-lightbox="portfolio" data-title="BitKit Food App - Menu Screen" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/bitkit-2.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/micdrop-1.png" data-lightbox="portfolio" data-title="MicDrop Music App - Welcome Screen" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/micdrop-1.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/micdrop-2.png" data-lightbox="portfolio" data-title="MicDrop Music App - Artist Profile" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/micdrop-2.png'); background-size: cover; background-position: center;"></div>
+        </a>
+        <a href="images/micdrop-3.png" data-lightbox="portfolio" data-title="MicDrop Music App - User Profile" class="gallery-item">
+          <div class="gallery-placeholder" style="background-image: url('images/micdrop-3.png'); background-size: cover; background-position: center;"></div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer with links and social media -->
+  <footer>
+    <div class="footer-container">
+      
+      <!-- Left side info -->
+      <div class="footer-left">
+        <h3>Morsal Portfolio</h3>
+        <p>Creating responsive, accessible,<br/>and visually stunning websites.</p>
+      </div>
+
+      <!-- Middle navigation -->
+      <div class="footer-middle">
+        <ul>
+          <li><a href="index.html#hero">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </div>
+
+      <!-- Right side social icons -->
+      <div class="footer-right">
+        <a href="mailto:morsalehmozneb@gmail.com" target="_blank" aria-label="Email"><i class="fa fa-envelope"></i></a>
+        <a href="https://www.instagram.com/morsalehmozneb/" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/morsal-mozneb-772584159" target="_blank" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+      </div>
+    </div>
+
+    <!-- Copyright notice -->
+    <div class="footer-bottom">
+      <p>© 2025 Morsal Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- My JavaScript file -->
+  <script src="JS/portfolio.js"></script>
+</body>
+</html>

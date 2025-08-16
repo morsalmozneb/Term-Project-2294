@@ -1,0 +1,653 @@
+/* <!-- Student info for Term Project --> */
+/* <!-- Morsal Mozneb | Student #: A01187092 | Mobile Web MDIA 1472 + Web Scripting 1 MDIA 2294 Term Project --> */
+/* <!-- ----------------------------------------------- --> */
+
+/* Color variables, makes it easy to change colors later */
+:root {
+  --color-black: #010101;
+  --color-white: #fff;
+  --color-purple: #5F22D9;
+  --color-dark-purple: #2C016D;
+  --color-teal: #51D6CA;
+  --color-light-gray: #E4E4E4;
+  --color-medium-gray: #9C9C9C;
+  --mobile-gutter: 16px;
+}
+
+/* Reset all default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Basic page setup */
+body {
+  font-family: Arial, sans-serif;
+  background: #000; 
+  color: #fff; 
+  line-height: 1.6;
+}
+
+/* Skip link for accessibility, hidden unless focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  background: #fff;
+  color: #000;
+  padding: 6px 10px;
+  border-radius: 6px;
+  z-index: 1001; 
+}
+
+/* Main container for all content */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--mobile-gutter);
+}
+
+/* Mobile layout: 320px frame, 4 columns */
+@media (max-width: 767px) {
+  .container {
+    max-width: 320px;
+  }
+}
+
+/* Tablet layout: 834px frame with 768px grid, 12 columns */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .container {
+    max-width: 834px;
+    padding: 0 33px; 
+  }
+}
+
+/* Desktop layout: 1440px frame with 1280px grid, 12 columns */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1440px;
+    padding: 0 80px;
+  }
+}
+
+/* Header, Fixed navigation at top */
+.site-header {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(1, 1, 1, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+}
+
+/* Header content layout */
+.site-header__wrapper {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+}
+
+/* Logo styling with gradient text */
+.site-header__logo h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, var(--color-purple), var(--color-teal)); 
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Mobile hamburger menu button */
+.site-header__menu-icon {
+  display: flex;
+  flex-direction: column; 
+  gap: 5px;
+  cursor: pointer;
+  order: 3; 
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+/* Hamburger hover effect */
+.site-header__menu-icon:hover {
+  background: rgba(255, 255, 255, 0.1); 
+}
+
+/* Individual hamburger lines */
+.hamburger-line {
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease; 
+}
+
+/* Hamburger animation when menu is open */
+.js-menu-toggle.active .hamburger-line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.js-menu-toggle.active .hamburger-line:nth-child(2) {
+  opacity: 0; 
+}
+.js-menu-toggle.active .hamburger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px); 
+}
+
+/* Navigation menu container */
+.site-header__menu {
+  order: 2;
+}
+
+/* Mobile navigation menu - hidden by default */
+.js-menu {
+  position: fixed;
+  top: 80px; 
+  right: 0;
+  width: 100%;
+  height: 0; 
+  background: rgba(1, 1, 1, 0.95); 
+  backdrop-filter: blur(20px); 
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+/* Navigation list styling */
+.js-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+}
+
+/* Navigation link styling */
+.js-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: 25px; 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+  position: relative;
+  background: rgba(255, 255, 255, 0.05); 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Navigation link hover effects */
+.js-menu a:hover,
+.js-menu a:focus-visible {
+  background: rgba(95, 34, 217, 0.2);
+  border-color: rgba(95, 34, 217, 0.4); 
+  box-shadow: 0 8px 32px rgba(95, 34, 217, 0.3),  
+  0 0 0 1px rgba(255, 255, 255, 0.1) inset; 
+  transform: translateY(-2px) scale(1.05); 
+}
+
+/* Active page indicator (Contact page) */
+.js-menu a[aria-current="page"],
+.js-menu a.is-active {
+  background: linear-gradient(135deg, var(--color-purple), var(--color-teal)); 
+  border-color: transparent; 
+  box-shadow: 0 8px 32px rgba(95, 34, 217, 0.4), 
+  0 4px 16px rgba(81, 214, 202, 0.2); 
+  transform: none; 
+}
+
+/* Desktop navigation, tablet and up */
+@media (min-width: 768px) {
+  .site-header__menu-icon {
+    display: none;
+  }
+  
+  /* Show desktop menu */
+  .js-menu {
+    position: static; 
+    height: auto; 
+    overflow: visible;
+    background: transparent; 
+    backdrop-filter: none; 
+    border: none; 
+    width: auto; 
+  }
+  
+  /* Horizontal menu layout */
+  .js-menu ul {
+    flex-direction: row;
+    gap: 8px;
+    padding: 0;
+    justify-content: flex-end; 
+  }
+
+  /* Smaller desktop navigation links */
+  .js-menu a {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+  }
+}
+
+/* Page hero, Title section */
+.page-hero {
+  padding-top: 110px; 
+  padding-bottom: 30px;
+  background: linear-gradient(135deg, #010101, #2C016D);
+  text-align: center;
+}
+
+/* Page hero heading */
+.page-hero h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* Page hero subtitle */
+.page-hero .sub {
+  opacity: 0.85;
+  color: #ddd;
+  font-size: 1.1rem;
+}
+
+/* Contact section, Main content area */
+.contact-section {
+  padding: 60px 0;
+  background: var(--color-light-gray); 
+  color: #111; 
+}
+
+/* Contact form, Form container */
+.contact-form-wrapper {
+  background: #fff; 
+  padding: 40px;
+  border-radius: 15px; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 50px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Contact form heading */
+.contact-form-wrapper h3 {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  color: var(--color-purple);
+  text-align: center;
+}
+
+/* Form field container */
+.form-group {
+  margin-bottom: 20px; 
+}
+
+/* Form labels */
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: var(--color-dark-purple);
+}
+
+/* Form input fields and textarea */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid var(--color-light-gray);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s; 
+}
+
+/* Form input focus state */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-purple); 
+}
+
+/* Textarea specific styling */
+.form-group textarea {
+  resize: vertical; 
+  min-height: 120px; 
+}
+
+/* Contact information, Contact cards section */
+.contact-info {
+  text-align: center;
+}
+
+/* Contact info heading */
+.contact-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  color: var(--color-purple);
+}
+
+/* Contact methods grid */
+.contact-methods {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* Individual contact method cards */
+.contact-method {
+  background: #fff; 
+  padding: 30px;
+  border-radius: 15px; 
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s; 
+}
+
+/* Contact method hover effect */
+.contact-method:hover {
+  transform: translateY(-5px);
+}
+
+/* Contact method icons */
+.contact-icon {
+  font-size: 2rem;
+  color: var(--color-purple);
+  margin-bottom: 15px;
+}
+
+/* Contact method titles */
+.contact-details h4 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--color-purple);
+}
+
+/* Contact method descriptions */
+.contact-details p {
+  margin-bottom: 15px;
+  color: var(--color-medium-gray);
+}
+
+/* Tablet contact methods, 2 columns */
+@media (min-width: 768px) {
+  .contact-methods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop contact methods, 3 columns */
+@media (min-width: 1200px) {
+  .contact-methods {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* CALL TO ACTION SECTION */
+.cta-section {
+  padding: 60px 0;
+  background: linear-gradient(135deg, #010101, #2C016D);
+  text-align: center;
+}
+
+/* CTA heading */
+.cta-section h3 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* CTA description */
+.cta-section p {
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  opacity: 0.9; 
+}
+
+/* CTA buttons container */
+.cta-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap; 
+}
+
+/* Footer, Same as other pages */
+footer {
+  background: #000;
+  color: #fff;
+  padding: 20px 0 0;
+}
+
+/* Footer content grid layout */
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+/* Left footer section */
+.footer-left {
+  text-align: left;
+}
+
+/* Footer heading */
+.footer-left h3 {
+  margin-bottom: 6px;
+}
+
+/* Center footer navigation */
+.footer-middle {
+  justify-self: center;
+  text-align: left;
+}
+
+/* Footer navigation list */
+.footer-middle ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Footer navigation items */
+.footer-middle li {
+  margin: 6px 0;
+}
+
+/* Footer navigation links */
+.footer-middle a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Footer navigation hover effect */
+.footer-middle a:hover {
+  color: #7DF9FF; 
+}
+
+/* Right footer social icons */
+.footer-right {
+  justify-self: end;
+  display: flex;
+  gap: 15px;
+  font-size: 1.5rem;
+}
+
+/* Social media links */
+.footer-right a {
+  color: #fff;
+  transition: color 0.25s ease;
+}
+
+/* Social media hover effect */
+.footer-right a:hover {
+  color: #7DF9FF;
+}
+
+/* Copyright section */
+.footer-bottom {
+  text-align: center;
+  padding: 10px 0;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 767px) {
+  .contact-form-wrapper {
+    padding: 30px 20px;
+  }
+  
+  /* Stack CTA buttons vertically on mobile */
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Fixed button width on mobile */
+  .btn {
+    width: 200px;
+    text-align: center;
+  }
+  
+  /* Single column footer on mobile */
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  /* Center footer sections on mobile */
+  .footer-left,
+  .footer-right {
+    justify-self: center;
+  }
+}
+
+/* Unified button style,  Used across all pages */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none; 
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease,
+  color 0.2s ease,
+  border-color 0.2s ease,
+  transform 0.15s ease,
+  box-shadow 0.2s ease;
+}
+
+/* Primary button style, Purple background */
+.btn.primary {
+  background: #5F22D9; 
+  color: #fff; 
+  border-color: #5F22D9; 
+  box-shadow: 0 6px 16px rgba(95, 34, 217, 0.35);
+}
+
+/* Primary button hover effect, Changes to teal */
+.btn.primary:hover,
+.btn.primary:focus-visible {
+  background: #51D6CA; 
+  border-color: #51D6CA; 
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(81, 214, 202, 0.35);
+}
+
+/* Secondary button style, Outlined */
+.btn.secondary {
+  background: transparent; 
+  color: #5F22D9; 
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) inset;
+}
+
+/* Secondary button hover effect */
+.btn.secondary:hover,
+.btn.secondary:focus-visible {
+  color: #fff; 
+  border-color: #5F22D9;
+  background: rgba(95, 34, 217, 0.18); 
+  transform: translateY(-2px); 
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15) inset,
+  0 8px 22px rgba(95, 34, 217, 0.35); 
+}
+
+/* Special styling for contact method buttons */
+.contact-method .btn.secondary {
+  color: var(--color-purple);
+  border-color: var(--color-purple);
+}
+.contact-method .btn.secondary:hover {
+  background: var(--color-purple);
+  color: #fff;
+}
+
+/* Special styling for CTA section secondary buttons */
+.cta-section .btn.secondary {
+  background: transparent;
+  color: #fff !important; 
+  border-color: #fff; 
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Disabled button state */
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed; 
+  transform: none; 
+  box-shadow: none;
+}
+
+/* Make anchor tags look like buttons */
+a.btn {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Form validation style */
+/* Error message styling */
+.error-message {
+  color: #d32f2f; 
+  font-size: 0.85rem;
+  margin-top: 6px;
+  display: block;
+}
+
+/* Error state for input fields */
+input.error,
+textarea.error {
+  border-color: #d32f2f !important;
+}
+
+/* Focused form field styling */
+.form-group.focused input,
+.form-group.focused textarea {
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px rgba(95, 34, 217, 0.12);
+}

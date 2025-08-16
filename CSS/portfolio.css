@@ -1,0 +1,593 @@
+/* <!-- Student info for Term Project --> */
+/* <!-- Morsal Mozneb | Student #: A01187092 | Mobile Web MDIA 1472 + Web Scripting 1 MDIA 2294 Term Project --> */
+/* <!-- ----------------------------------------------- --> */
+
+/* Color variables, makes it easy to change colors later */
+:root{
+  --color-black:#010101;
+  --color-white:#fff;
+  --color-purple:#5F22D9;
+  --color-dark-purple:#2C016D;
+  --color-teal:#51D6CA;
+  --color-light-gray:#E4E4E4;
+  --color-medium-gray:#9C9C9C;
+  --mobile-gutter:16px;
+}
+
+/* Reset all default browser styles */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* Basic page setup */
+body{
+  font-family:Arial, sans-serif;
+  background:#000;
+  color:#fff;
+  line-height:1.6;
+}
+
+/* Main container for all content */
+.container{
+  width:100%;
+  margin:0 auto;
+  padding:0 var(--mobile-gutter);
+}
+
+/* Mobile layout: 320px frame, 4 columns */
+@media (max-width:767px){
+  .container{
+    max-width:320px;
+  }
+}
+
+/* Tablet layout: 834px frame with 768px grid, 12 columns */
+@media (min-width:768px) and (max-width:1199px){
+  .container{
+    max-width:834px;
+    padding:0 33px;
+  }
+}
+
+/* Desktop layout: 1440px frame with 1280px grid, 12 columns */
+@media (min-width:1200px){
+  .container{
+    max-width:1440px;
+    padding:0 80px;
+  }
+}
+
+/* HEADER - Fixed navigation at top */
+.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(1,1,1,.85); 
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  z-index:1000; 
+  padding:20px 0;
+  transition:all .3s ease; 
+}
+
+/* Header content layout */
+.site-header__wrapper{
+  display:flex;
+  justify-content:space-between; 
+  align-items:center;
+}
+
+/* Logo styling with gradient text */
+.site-header__logo h1{
+  font-size:1.6rem;
+  font-weight:800;
+  background:linear-gradient(45deg,var(--color-purple),var(--color-teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-0.5px;
+}
+
+/* Mobile hamburger menu button */
+.site-header__menu-icon{
+  display:flex;
+  flex-direction:column; 
+  gap:5px;
+  cursor:pointer;
+  order:3; 
+  padding:8px;
+  border-radius:8px;
+  transition:background-color .3s ease;
+}
+
+/* Hamburger hover effect */
+.site-header__menu-icon:hover{
+  background:rgba(255,255,255,.1); 
+}
+
+/* Individual hamburger lines */
+.hamburger-line{
+  width:24px;
+  height:2px;
+  background:#fff;
+  border-radius:2px;
+  transition:all .3s ease;
+}
+
+/* Hamburger animation when menu is open */
+.js-menu-toggle.active .hamburger-line:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+.js-menu-toggle.active .hamburger-line:nth-child(2){
+  opacity:0; 
+}
+.js-menu-toggle.active .hamburger-line:nth-child(3){
+  transform:rotate(-45deg) translate(7px,-6px);
+}
+
+/* Navigation menu container */
+.site-header__menu{
+  order:2;
+}
+
+/* Mobile navigation menu, hidden by default */
+.js-menu{
+  position:fixed;
+  top:80px; 
+  right:0;
+  width:100%;
+  height:0;
+  background:rgba(1,1,1,.95); 
+  backdrop-filter:blur(20px); 
+  border-top:1px solid rgba(255,255,255,.1); 
+  overflow:hidden;
+  transition:height .4s cubic-bezier(.4,0,.2,1);
+}
+
+/* Navigation list styling */
+.js-menu ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column; 
+  align-items:center;
+  gap:1.5rem;
+  padding:2.5rem 0;
+}
+
+/* Navigation link styling */
+.js-menu a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+  padding:12px 24px;
+  border-radius:25px; 
+  transition:all .3s cubic-bezier(.4,0,.2,1); 
+  position:relative;
+  background:rgba(255,255,255,.05); 
+  border:1px solid rgba(255,255,255,.1); 
+  backdrop-filter:blur(10px); 
+}
+
+/* Navigation link hover effects */
+.js-menu a:hover,
+.js-menu a:focus-visible{
+  background:rgba(95,34,217,.2);
+  border-color:rgba(95,34,217,.4); 
+  box-shadow:0 8px 32px rgba(95,34,217,.3), 
+             0 0 0 1px rgba(255,255,255,.1) inset; 
+  transform:translateY(-2px) scale(1.05); 
+}
+
+/* Active page indicator (Portfolio page) */
+.js-menu a[aria-current="page"],
+.js-menu a.is-active{
+  background:linear-gradient(135deg,var(--color-purple),var(--color-teal)); 
+  border-color:transparent; 
+  box-shadow:0 8px 32px rgba(95,34,217,.4), 
+             0 4px 16px rgba(81,214,202,.2); 
+  transform:none; 
+}
+
+/* Desktop navigation - tablet and up */
+@media (min-width:768px){
+  /* Hide hamburger menu on desktop */
+  .site-header__menu-icon{
+    display:none;
+  }
+  
+  /* Show desktop menu */
+  .js-menu{
+    position:static; 
+    height:auto; 
+    overflow:visible;
+    background:transparent;
+    backdrop-filter:none; 
+    border:none; 
+    width:auto; 
+  }
+  
+  /* Horizontal menu layout */
+  .js-menu ul{
+    flex-direction:row; 
+    gap:8px;
+    padding:0;
+    justify-content:flex-end; 
+  }
+  
+  /* Smaller desktop navigation links */
+  .js-menu a{
+    font-size:.9rem;
+    padding:8px 16px;
+    background:rgba(255,255,255,.08); 
+    border:1px solid rgba(255,255,255,.15);
+  }
+}
+
+/* PAGE HERO - Title section */
+.page-hero{
+  padding-top:110px; 
+  padding-bottom:30px;
+  background:linear-gradient(135deg,#010101,#2C016D); 
+}
+
+/* Page hero heading */
+.page-hero h2{
+  font-size:2rem;
+}
+
+/* Page hero subtitle */
+.page-hero .sub{
+  opacity:.85;
+  color:#ddd;
+}
+
+/* Portfolio section, Main content area */
+.portfolio-slider-section{
+  padding:60px 0;
+  background:var(--color-light-gray); 
+  color:#111; 
+}
+
+/* Portfolio carousel container */
+.portfolio-carousel{
+  margin-bottom:40px;
+  position:relative;
+}
+
+/* Individual carousel cells */
+.carousel-cell{
+  padding:0 15px; 
+}
+
+/* Work cards in carousel */
+.work-card{
+  background:#fff; 
+  border-radius:15px; 
+  overflow:hidden;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,.1); 
+  transition:.3s; 
+}
+
+/* Work card hover effect */
+.work-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(95,34,217,.2); 
+}
+
+/* Work thumbnail container */
+.work-thumb{
+  position:relative;
+  height:200px;
+  overflow:hidden;
+  background:#f8f9fa; 
+  border-radius:14px 14px 0 0; 
+}
+
+/* Work thumbnail images */
+.work-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover; 
+  object-position:center; 
+  display:block;
+}
+
+/* Work thumbnail captions */
+.work-thumb figcaption{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:linear-gradient(transparent, rgba(0,0,0,0.8));
+  color:#fff; 
+  padding:15px;
+  font-weight:600;
+  font-size:0.9rem;
+}
+
+/* Work card headings */
+.work-card h3{
+  padding:20px;
+  margin-bottom:10px;
+  color:var(--color-purple);
+}
+
+/* Work card descriptions */
+.work-card p{
+  padding:0 20px 20px;
+  color:var(--color-medium-gray);
+}
+
+/* GALLERY GRID */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  position:relative;
+}
+
+/* Gallery items (links) */
+.gallery-item{
+  display:block;
+  text-decoration:none;
+}
+
+/* Gallery placeholders (image containers) */
+.gallery-placeholder{
+  height:150px; 
+  background:var(--color-teal); 
+  border-radius:10px; 
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff; 
+  font-weight:700;
+  transition:.3s; 
+  position:relative;
+  overflow:hidden;
+}
+
+/* Gallery placeholder hover effect */
+.gallery-placeholder:hover{
+  transform:scale(1.05); 
+  background:var(--color-purple); 
+}
+
+/* Tablet gallery - 4 columns */
+@media (min-width:768px){
+  .gallery-grid{
+    grid-template-columns:repeat(4,1fr);
+  }
+}
+
+/* Slick slider custom styling */
+/* Hide default dots */
+.slick-dots{
+  display:none !important;
+}
+
+/* Custom arrow buttons */
+.slick-prev, .slick-next{
+  z-index:10;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--color-purple) !important; 
+  border:none;
+  box-shadow:0 4px 12px rgba(95, 34, 217, 0.3); 
+  transition:all 0.3s ease; 
+}
+
+/* Arrow positioning */
+.slick-prev{
+  left:-20px; 
+}
+.slick-next{
+  right:-20px; 
+}
+
+/* Arrow icons */
+.slick-prev:before, .slick-next:before{
+  color:#fff;
+  font-size:16px;
+  line-height:1;
+}
+
+/* Arrow hover effects */
+.slick-prev:hover, .slick-next:hover{
+  background:var(--color-teal) !important; 
+  transform:scale(1.1); 
+  box-shadow:0 6px 16px rgba(81, 214, 202, 0.4);
+}
+
+/* Hide arrows on mobile */
+@media (max-width:767px){
+  .slick-prev, .slick-next{
+    display:none !important;
+  }
+}
+
+/* Adjust arrow position on tablet */
+@media (min-width:768px) and (max-width:1199px){
+  .slick-prev{
+    left:-15px;
+  }
+  .slick-next{
+    right:-15px;
+  }
+}
+
+/* Slick track alignment */
+.slick-track{
+  display:flex;
+  align-items:center;
+}
+
+/* Slick slide sizing */
+.slick-slide{
+  height:auto;
+}
+.slick-slide > div{
+  height:100%;
+}
+
+/* FOOTER - Same layout as home page */
+footer{
+  background:#000; 
+  color:#fff;
+  padding:20px 0 0;
+}
+
+/* Footer container layout */
+.footer-container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px 12px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:start;
+  gap:24px;
+}
+
+/* Left footer section */
+.footer-left{
+  text-align:left;
+}
+.footer-left h3{
+  margin-bottom:6px;
+}
+
+/* Middle footer navigation */
+.footer-middle{
+  justify-self:center;
+  text-align:left;
+}
+.footer-middle ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.footer-middle li{
+  margin:6px 0;
+}
+.footer-middle a{
+  color:#fff;
+  text-decoration:none;
+}
+.footer-middle a:hover{
+  color:#7DF9FF; 
+}
+
+/* Right footer social icons */
+.footer-right{
+  justify-self:end;
+  display:flex;
+  gap:15px;
+  font-size:1.5rem;
+}
+.footer-right a{
+  color:#fff;
+  transition:color .25s ease;
+}
+.footer-right a:hover{
+  color:#7DF9FF; 
+}
+
+/* Footer bottom copyright */
+.footer-bottom{
+  text-align:center;
+  padding:10px 0;
+  margin-top:10px;
+  border-top:1px solid rgba(255,255,255,.2); 
+  font-size:.9rem;
+}
+
+/* Single column footer on mobile */
+@media (max-width:768px){
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .footer-left,.footer-right{
+    justify-self:center;
+  }
+}
+
+/* UNIFIED BUTTON STYLES - Used across all pages */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  padding:12px 20px;
+  border-radius:14px;
+  font-weight:700;
+  font-size:0.95rem;
+  text-decoration:none;
+  line-height:1;
+  cursor:pointer;
+  user-select:none;
+  border:2px solid transparent;
+  transition:
+    background-color .2s ease, 
+    color .2s ease,
+    border-color .2s ease,
+    transform .15s ease,
+    box-shadow .2s ease;
+}
+
+/* Primary button style */
+.btn.primary{
+  background:#5F22D9; 
+  color:#fff;
+  border-color:#5F22D9;
+  box-shadow:0 6px 16px rgba(95,34,217,.35); 
+}
+
+/* Primary button hover effect */
+.btn.primary:hover,
+.btn.primary:focus-visible{
+  background:#51D6CA;
+  border-color:#51D6CA;
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(81,214,202,.35); 
+}
+
+/* Secondary button style */
+.btn.secondary{
+  background:transparent;
+  color:#5F22D9;
+  border-color:rgba(255,255,255,.25);
+  box-shadow:0 2px 8px rgba(0,0,0,.12) inset;
+}
+
+/* Secondary button hover effect */
+.btn.secondary:hover,
+.btn.secondary:focus-visible{
+  color:#fff;
+  border-color:#5F22D9; 
+  background:rgba(95,34,217,.18); 
+  transform:translateY(-2px);
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,.15) inset,
+    0 8px 22px rgba(95,34,217,.35);
+}
+
+/* Disabled button state */
+.btn[disabled]{
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+/* Make anchor tags look like buttons */
+a.btn{
+  -webkit-appearance:none;
+  appearance:none;
+}

@@ -1,0 +1,763 @@
+/* <!-- Student info for Term Project --> */
+/* <!-- Morsal Mozneb | Student #: A01187092 | Mobile Web MDIA 1472 + Web Scripting 1 MDIA 2294 Term Project --> */
+/* <!-- ----------------------------------------------- --> */
+
+/* Color variables, makes it easy to change colors later */
+:root {
+  --color-black: #010101;
+  --color-white: #fff;
+  --color-purple: #5F22D9;
+  --color-dark-purple: #2C016D;
+  --color-teal: #51D6CA;
+  --color-light-purple: #AC73FF;
+  --color-light-gray: #E4E4E4;
+  --color-medium-gray: #9C9C9C;
+  --mobile-gutter: 16px;
+}
+
+/* Reset all default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Basic page setup */
+body {
+  font-family: Arial, sans-serif;
+  background: var(--color-black);
+  color: var(--color-white);
+  line-height: 1.6;
+}
+
+/* Skip link for accessibility, hidden unless focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  background: #fff;
+  color: #000;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* Particles.js background container */
+#particles-js {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10; 
+  pointer-events: none; 
+}
+
+/* Main container for all content */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--mobile-gutter);
+}
+
+/* Mobile layout: 320px frame, 4 columns */
+@media (max-width: 767px) {
+  .container { 
+    max-width: 320px; 
+  }
+}
+
+/* Tablet layout: 834px frame with 768px grid, 12 columns */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .container {
+    max-width: 834px;
+    padding: 0 33px; 
+  }
+}
+
+/* Desktop layout: 1440px frame with 1280px grid, 12 columns */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1440px;
+    padding: 0 80px; 
+  }
+}
+
+/* HEADER - Fixed navigation at top */
+.site-header {
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%;
+  background: rgba(1, 1, 1, 0.85); 
+  backdrop-filter: blur(20px); 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+  z-index: 1000; 
+  padding: 20px 0;
+  transition: all 0.3s ease; 
+}
+
+/* Header content layout */
+.site-header__wrapper {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+}
+
+/* Logo styling with gradient text */
+.site-header__logo h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, var(--color-purple), var(--color-teal)); 
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Mobile hamburger menu button */
+.site-header__menu-icon {
+  display: flex;
+  flex-direction: column; 
+  gap: 5px;
+  cursor: pointer;
+  order: 3; 
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+.site-header__menu-icon:hover { 
+  background: rgba(255, 255, 255, 0.1); 
+}
+
+/* Individual hamburger lines */
+.hamburger-line { 
+  width: 24px; 
+  height: 2px; 
+  background: #fff; 
+  border-radius: 2px; 
+  transition: all 0.3s ease; 
+}
+
+/* Hamburger animation when menu is open */
+.js-menu-toggle.active .hamburger-line:nth-child(1) { 
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.js-menu-toggle.active .hamburger-line:nth-child(2) { 
+  opacity: 0; 
+}
+.js-menu-toggle.active .hamburger-line:nth-child(3) { 
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Navigation menu container */
+.site-header__menu { 
+  order: 2; 
+}
+
+/* Mobile navigation menu, hidden by default */
+.js-menu {
+  position: fixed; 
+  top: 80px; 
+  right: 0; 
+  width: 100%;
+  height: 0; 
+  background: rgba(1,1,1,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,0.1); 
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+/* Navigation list styling */
+.js-menu ul {
+  list-style: none;
+  display: flex; 
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem; 
+  padding: 2.5rem 0;
+}
+
+/* Navigation link styling */
+.js-menu a {
+  color: #fff; 
+  text-decoration: none; 
+  font-weight: 600; 
+  font-size: 0.95rem;
+  padding: 12px 24px; 
+  border-radius: 25px; 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+  position: relative;
+  background: rgba(255,255,255,0.05); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  backdrop-filter: blur(10px); 
+}
+
+/* Navigation link hover effects */
+.js-menu a:hover,
+.js-menu a:focus-visible {
+  background: rgba(95, 34, 217, 0.2); 
+  border-color: rgba(95, 34, 217, 0.4); 
+  box-shadow: 0 8px 32px rgba(95, 34, 217, 0.3), 
+   0 0 0 1px rgba(255, 255, 255, 0.1) inset; 
+  transform: translateY(-2px) scale(1.05); 
+}
+
+/* Active page indicator */
+.js-menu a[aria-current="page"],
+.js-menu a.is-active {
+  background: linear-gradient(135deg, var(--color-purple), var(--color-teal)); 
+  border-color: transparent; 
+  box-shadow: 0 8px 32px rgba(95, 34, 217, 0.4), 
+   0 4px 16px rgba(81, 214, 202, 0.2); 
+  transform: none;
+}
+
+/* Desktop navigation, tablet and up */
+@media (min-width: 768px) {
+  /* Hide hamburger menu on desktop */
+  .site-header__menu-icon { 
+    display: none; 
+  }
+  
+  /* Show desktop menu */
+  .js-menu {
+    position: static; 
+    height: auto; 
+    overflow: visible; 
+    background: transparent; 
+    backdrop-filter: none; 
+    border: none; 
+    width: auto; 
+  }
+  
+  /* Horizontal menu layout */
+  .js-menu ul { 
+    flex-direction: row; 
+    gap: 8px; 
+    padding: 0; 
+    justify-content: flex-end; 
+  }
+  
+  /* Smaller desktop navigation links */
+  .js-menu a { 
+    font-size: 0.9rem; 
+    padding: 8px 16px; 
+    background: rgba(255,255,255,0.08); 
+    border: 1px solid rgba(255,255,255,0.15); 
+  }
+}
+
+/* HERO SECTION - Main content area */
+.hero-section {
+  min-height: 100vh; 
+  display: flex; 
+  align-items: center; 
+  position: relative;
+  background: linear-gradient(135deg, var(--color-black), var(--color-dark-purple));
+  padding-top: 88px; 
+  overflow: visible;
+}
+
+/* Hero wrapper container */
+.hero-wrapper { 
+  position: relative; 
+  width: 100%; 
+  min-height: 80vh; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+/* Character image positioning */
+.hero-character-back { 
+  position: absolute; 
+  z-index: 1; 
+  top: 45%; 
+  left: 50%; 
+  transform: translate(-50%, -70%); 
+}
+
+/* Character image styling */
+.character-image-back { 
+  width: 450px; 
+  height: auto; 
+  display: block; 
+  transition: transform 0.1s ease-out; 
+}
+
+/* Main content card positioning */
+.hero-sign { 
+  position: absolute; 
+  z-index: 2; 
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+  width: 380px; 
+}
+
+/* Content card styling */
+.hero-text-container {
+  position: relative; 
+  z-index: 2; 
+  background: #fff;
+  border-radius: 22px; 
+  padding: 25px 30px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25), 
+  0 6px 16px rgba(0,0,0,0.18); 
+  color: #111; 
+  transition: transform 0.1s ease-out; 
+}
+
+/* Content alignment */
+.hero-content { 
+  text-align: center; 
+}
+
+/* Welcome text styling */
+.hero-welcome { 
+  font-size: 0.75rem; 
+  letter-spacing: 1.5px; 
+  margin-bottom: 6px; 
+  color: var(--color-medium-gray); 
+  font-weight: 600; 
+}
+
+/* Main title styling with gradient */
+.hero-title { 
+  font-size: 2.2rem; 
+  font-weight: 800; 
+  margin-bottom: 6px; 
+  background: linear-gradient(45deg, var(--color-purple), var(--color-teal)); 
+  -webkit-background-clip: text; 
+  -webkit-text-fill-color: transparent; 
+  background-clip: text; 
+}
+
+/* Description text styling */
+.hero-description { 
+  font-size: 0.95rem; 
+  line-height: 1.45; 
+  margin-bottom: 18px; 
+  min-height: 50px; 
+}
+
+/* Typed cursor animation (not used but harmless) */
+.typed-cursor { 
+  color: var(--color-purple); 
+  font-weight: bold; 
+  animation: blink 1s infinite; 
+}
+@keyframes blink { 
+  0%, 50% { opacity: 1; } 
+  51%, 100% { opacity: 0; } 
+}
+
+/* Button container */
+.hero-buttons { 
+  display: flex; 
+  gap: 10px; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+}
+
+/* Button base styling */
+.btn {
+  padding: 12px 24px; 
+  border-radius: 25px;
+  text-decoration: none; 
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+  display: inline-block; 
+  border: 2px solid; 
+  font-size: 0.9rem; 
+  position: relative; 
+  overflow: hidden;
+}
+
+/* First button - primary style */
+.btn:first-child { 
+  background: var(--color-purple);
+  color: #fff; 
+  border-color: var(--color-purple); 
+  box-shadow: 0 4px 15px rgba(95, 34, 217, 0.3); 
+}
+
+/* First button hover effect */
+.btn:first-child:hover { 
+  background: var(--color-teal); 
+  border-color: var(--color-teal);
+  transform: translateY(-3px) scale(1.05); 
+  box-shadow: 0 8px 25px rgba(81, 214, 202, 0.4); 
+}
+
+/* Second button - outline style */
+.btn:last-child { 
+  background: transparent; 
+  color: var(--color-purple); 
+  border-color: var(--color-purple); 
+  box-shadow: 0 4px 15px rgba(95, 34, 217, 0.2); 
+}
+
+/* Second button hover effect */
+.btn:last-child:hover { 
+  background: var(--color-purple); 
+  color: #fff;
+  border-color: var(--color-purple); 
+  transform: translateY(-3px) scale(1.05); 
+  box-shadow: 0 8px 25px rgba(95, 34, 217, 0.4); 
+}
+
+/* Floating shapes container */
+.floating-shapes { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  pointer-events: none;
+  z-index: -1; 
+}
+
+/* Individual floating shapes */
+.shape { 
+  position: absolute; 
+  border-radius: 50%; 
+  opacity: 0.2; 
+  animation: float 6s ease-in-out infinite; 
+  cursor: pointer; 
+  pointer-events: auto; 
+  transition: all 0.3s ease; 
+}
+
+/* Shape positioning and colors */
+.shape-1 { 
+  width: 100px; 
+  height: 100px; 
+  background: var(--color-purple); 
+  top: 20%; 
+  left: 10%; 
+  animation-delay: 0s; 
+}
+.shape-2 { 
+  width: 80px; 
+  height: 80px; 
+  background: var(--color-teal); 
+  top: 60%; 
+  right: 15%; 
+  animation-delay: 2s; 
+}
+.shape-3 { 
+  width: 120px; 
+  height: 120px; 
+  background: var(--color-light-purple); 
+  bottom: 20%; 
+  left: 20%; 
+  animation-delay: 4s; 
+}
+
+/* Floating animation keyframes */
+@keyframes float { 
+  0%, 100% { transform: translateY(0); } 
+  50% { transform: translateY(-20px); } 
+}
+
+/* Bounce animation keyframes */
+@keyframes bounce { 
+  0%, 20%, 60%, 100% { transform: translateY(0); } 
+  40% { transform: translateY(-30px); } 
+  80% { transform: translateY(-15px); } 
+}
+
+/* ABOUT SECTION */
+.about-section { 
+  padding: 80px 0; 
+  background: #fff; 
+  color: #111; 
+  text-align: center; 
+}
+
+/* About section heading */
+.about-section h2 { 
+  font-size: 2rem; 
+  margin-bottom: 20px; 
+  color: var(--color-purple); 
+}
+
+/* About section text */
+.about-section p { 
+  margin-bottom: 40px; 
+  max-width: 600px; 
+  margin-left: auto; 
+  margin-right: auto; 
+}
+
+/* Skills grid layout */
+.skills-grid { 
+  display: grid; 
+  grid-template-columns: 1fr;
+  gap: 30px; 
+  margin-top: 40px; 
+}
+
+/* Individual skill items */
+.skill-item { 
+  background: var(--color-light-gray); 
+  padding: 30px; 
+  border-radius: 15px; 
+  transition: 0.3s; 
+}
+
+/* Skill item hover effect */
+.skill-item:hover { 
+  transform: translateY(-5px); 
+  box-shadow: 0 10px 30px rgba(95, 34, 217, 0.2); 
+}
+
+/* Skill item heading */
+.skill-item h3 { 
+  font-size: 1.3rem; 
+  margin-bottom: 10px; 
+  color: var(--color-purple); 
+}
+
+/* Swiper minimal styling */
+.swiper { 
+  padding: 10px 0; 
+}
+.swiper-slide { 
+  height: auto; 
+}
+
+/* Tablet skills grid - 2 columns */
+@media (min-width: 768px) {
+  .skills-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+/* Desktop skills grid - 3 columns */
+@media (min-width: 1200px) {
+  .skills-grid { 
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}
+
+/* CTA SECTION */
+.cta-section {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); 
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+/* CTA heading */
+.cta-section h2 { 
+  font-size: 2rem; 
+  margin-bottom: 20px; 
+}
+
+/* CTA text */
+.cta-section p {
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CTA buttons container */
+.cta-buttons { 
+  display: flex; 
+  gap: 15px; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+}
+
+/* FOOTER */
+footer { 
+  background: #000; 
+  color: #fff; 
+  padding: 20px 0 0; 
+}
+
+/* Footer container layout */
+.footer-container {
+  max-width: 1100px; 
+  margin: 0 auto; 
+  padding: 0 20px 12px;
+  display: grid; 
+  grid-template-columns: 1fr auto 1fr; 
+  align-items: start; 
+  gap: 24px;
+}
+
+/* Left footer section */
+.footer-left { 
+  text-align: left; 
+}
+.footer-left h3 { 
+  margin-bottom: 6px; 
+}
+
+/* Middle footer navigation */
+.footer-middle { 
+  justify-self: center; 
+  text-align: left; 
+}
+.footer-middle ul { 
+  list-style: none; 
+  margin: 0; 
+  padding: 0; 
+}
+.footer-middle li { 
+  margin: 6px 0; 
+}
+.footer-middle a { 
+  color: #fff; 
+  text-decoration: none; 
+}
+.footer-middle a:hover { 
+  color: #7DF9FF; 
+}
+
+/* Right footer social icons */
+.footer-right { 
+  justify-self: end; 
+  display: flex; 
+  gap: 15px; 
+  font-size: 1.5rem; 
+}
+.footer-right a { 
+  color: #fff; 
+  transition: color 0.25s ease; 
+}
+.footer-right a:hover { 
+  color: #7DF9FF; 
+}
+
+/* Footer bottom copyright */
+.footer-bottom {
+  text-align: center; 
+  padding: 10px 0; 
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2); 
+  font-size: 0.9rem;
+}
+
+/* MOBILE RESPONSIVE ADJUSTMENTS */
+@media (max-width: 767px) {
+  .hero-buttons { 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 6px; 
+  }
+  
+  /* Fixed width buttons on mobile */
+  .btn { 
+    width: 140px; 
+    text-align: center; 
+    font-size: 0.85rem; 
+  }
+  
+  /* Stack CTA buttons vertically */
+  .cta-buttons { 
+    flex-direction: column; 
+    align-items: center; 
+  }
+  
+  /* Single column footer */
+  .footer-container { 
+    grid-template-columns: 1fr; 
+    text-align: center; 
+  }
+  
+  /* Center footer sections */
+  .footer-left, .footer-right { 
+    justify-self: center; 
+  }
+  
+  /* Smaller character and sign on mobile */
+  .character-image-back { 
+    width: 350px; 
+  }
+  .hero-sign { 
+    width: 300px; 
+  }
+}
+
+/* UNIFIED BUTTON STYLES - Used across all pages */
+.btn {
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 0.5rem;
+  padding: 12px 20px; 
+  border-radius: 14px; 
+  font-weight: 700; 
+  font-size: 0.95rem; 
+  text-decoration: none; 
+  line-height: 1;
+  cursor: pointer; 
+  user-select: none; 
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease,
+  color 0.2s ease,
+  border-color 0.2s ease, 
+  transform 0.15s ease, 
+  box-shadow 0.2s ease;
+}
+
+/* Primary button style */
+.btn.primary { 
+  background: #5F22D9; 
+  color: #fff; 
+  border-color: #5F22D9; 
+  box-shadow: 0 6px 16px rgba(95, 34, 217, 0.35); 
+}
+
+/* Primary button hover effect */
+.btn.primary:hover, 
+.btn.primary:focus-visible {
+  background: #51D6CA; 
+  border-color: #51D6CA;
+  transform: translateY(-2px); 
+  box-shadow: 0 10px 24px rgba(81, 214, 202, 0.35); 
+}
+
+/* Secondary button style */
+.btn.secondary { 
+  background: transparent; 
+  color: #5F22D9; 
+  border-color: rgba(255, 255, 255, 0.25); 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) inset; 
+}
+
+/* Secondary button hover effect */
+.btn.secondary:hover, 
+.btn.secondary:focus-visible {
+  color: #fff; 
+  border-color: #5F22D9; 
+  background: rgba(95, 34, 217, 0.18); 
+  transform: translateY(-2px); 
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15) inset, 
+  0 8px 22px rgba(95, 34, 217, 0.35);
+}
+
+/* Disabled button state */
+.btn[disabled] { 
+  opacity: 0.65; 
+  cursor: not-allowed; 
+  transform: none; 
+  box-shadow: none; 
+}
+
+/* Make anchor tags look like buttons */
+a.btn { 
+  -webkit-appearance: none; 
+  appearance: none; 
+}

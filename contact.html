@@ -1,0 +1,216 @@
+<!-- Student info for Term Project -->
+<!-- Morsal Mozneb | Student #: A01187092 | Mobile Web MDIA 1472 + Web Scripting 1 MDIA 2294 Term Project -->
+<!-- -------------------------------------------------- -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Morsal Mozneb - Contact Me</title>
+
+  <!-- Font Awesome icons for social media and contact methods -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- jQuery library for interactive features -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  
+  <!-- Plugin: jQuery Validate for form validation (Level 1 - Form Validation) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+  <!-- CSS Files links -->
+  <link rel="stylesheet" href="CSS/reset.css">
+  <link rel="stylesheet" href="CSS/contact.css">
+</head>
+<body>
+
+  <!-- Skip link for screen readers accessibility -->
+  <a class="skip-link" href="#contact-form">Skip to content</a>
+
+  <!-- Main navigation header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__wrapper">
+        
+        <!-- Website logo -->
+        <div class="site-header__logo">
+          <h1>Portfolio</h1>
+        </div>
+
+        <!-- Mobile hamburger menu button -->
+        <div class="site-header__menu-icon">
+          <a href="#" class="js-menu-toggle" aria-label="Toggle menu" aria-controls="primary-menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </a>
+        </div>
+
+        <!-- Navigation menu -->
+        <nav class="site-header__menu js-menu" id="primary-menu" data-open="0" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#hero">HOME</a></li>
+            <li><a href="portfolio.html">PORTFOLIO</a></li>
+            <!-- Current page indicator -->
+            <li><a href="contact.html" aria-current="page">CONTACT ME</a></li>
+          </ul>
+        </nav>
+        
+      </div>
+    </div>
+  </header>
+
+  <!-- Page title section -->
+  <section class="page-hero">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p class="sub">Ready to start your next project? Let's work together!</p>
+    </div>
+  </section>
+
+  <!-- Main contact section -->
+  <section class="contact-section">
+    <div class="container">
+      
+      <!-- Contact form with validation -->
+      <div class="contact-form-wrapper">
+        <h3>Send Me a Message</h3>
+        
+        <!-- Contact form with ID for JavaScript -->
+        <form id="contact-form" class="contact-form">
+          
+          <!-- Name input field -->
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+          </div>
+          
+          <!-- Email input field -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+          </div>
+          
+          <!-- Subject input field (optional) -->
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What's this about?">
+          </div>
+          
+          <!-- Message textarea field -->
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          
+          <!-- Submit button -->
+          <button type="submit" class="btn primary">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Contact information cards -->
+      <div class="contact-info">
+        <h3>Other Ways to Reach Me</h3>
+        
+        <!-- Contact methods grid -->
+        <div class="contact-methods">
+          
+          <!-- Email contact card -->
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="fa fa-envelope"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Email</h4>
+              <p>morsalehmozneb@gmail.com</p>
+              <a href="mailto:morsalehmozneb@gmail.com" class="btn secondary">Send Email</a>
+            </div>
+          </div>
+          
+          <!-- LinkedIn contact card -->
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="fa fa-linkedin"></i>
+            </div>
+            <div class="contact-details">
+              <h4>LinkedIn</h4>
+              <p>Connect with me professionally</p>
+              <a href="https://www.linkedin.com/in/morsal-mozneb-772584159" target="_blank" class="btn secondary">View Profile</a>
+            </div>
+          </div>
+          
+          <!-- Instagram contact card -->
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="fa fa-instagram"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Instagram</h4>
+              <p>See my latest work and updates</p>
+              <a href="https://www.instagram.com/morsalehmozneb/" target="_blank" class="btn secondary">Follow Me</a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="cta-section">
+    <div class="container">
+      <h3>Let's Create Something Amazing Together</h3>
+      <p>Whether you need a website, branding, or digital design, I'm here to help bring your vision to life.</p>
+      <div class="cta-buttons">
+        <a href="portfolio.html" class="btn primary">View My Work</a>
+        <a href="#contact-form" class="btn secondary">Send Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with links and social media -->
+  <footer>
+    <div class="footer-container">
+      
+      <!-- Left side info -->
+      <div class="footer-left">
+        <h3>Morsal Portfolio</h3>
+        <p>Creating responsive, accessible,<br/>and visually stunning websites.</p>
+      </div>
+
+      <!-- Middle navigation -->
+      <div class="footer-middle">
+        <ul>
+          <li><a href="index.html#hero">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </div>
+
+      <!-- Right side social icons -->
+      <div class="footer-right">
+        <a href="mailto:morsalehmozneb@gmail.com" target="_blank" aria-label="Email">
+          <i class="fa fa-envelope"></i>
+        </a>
+        <a href="https://www.instagram.com/morsalehmozneb/" target="_blank" aria-label="Instagram">
+          <i class="fa fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/morsal-mozneb-772584159" target="_blank" aria-label="LinkedIn">
+          <i class="fa fa-linkedin"></i>
+        </a>
+      </div>
+      
+    </div>
+
+    <!-- Copyright notice -->
+    <div class="footer-bottom">
+      <p>© 2025 Morsal Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- My JavaScript file -->
+  <script src="JS/contact.js"></script>
+</body>
+</html>
